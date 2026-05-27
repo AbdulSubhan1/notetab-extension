@@ -1,0 +1,186 @@
+/* ─── Tokens ──────────────────────────────────────────────── */
+html {
+  --bg:          #0f0f0f;
+  --header:      #161616;
+  --text:        #d8d8d8;
+  --muted:       #4a4a4a;
+  --border:      #242424;
+  --tab-active:  #212121;
+  --tab-hover:   #1b1b1b;
+  --accent:      #5b8ef0;
+}
+html[data-theme="light"] {
+  --bg:          #fafafa;
+  --header:      #ffffff;
+  --text:        #1a1a1a;
+  --muted:       #b0b0b0;
+  --border:      #e8e8e8;
+  --tab-active:  #f0f0f0;
+  --tab-hover:   #f7f7f7;
+  --accent:      #3a6bdf;
+}
+
+/* ─── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ─── Body (fixed popup size) ────────────────────────────── */
+body {
+  width: 380px;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 14px;
+  height: 40px;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.logo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  user-select: none;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ─── Icon button ────────────────────────────────────────── */
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 16px;
+  border-radius: 5px;
+  transition: background 0.12s;
+}
+.icon-btn:hover { background: var(--tab-hover); }
+
+/* ─── Tab bar ────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  height: 34px;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+
+/* ─── Note tabs ──────────────────────────────────────────── */
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  min-width: 60px;
+  max-width: 110px;
+  height: 100%;
+  cursor: pointer;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: color 0.1s, background 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab:hover { color: var(--text); background: var(--tab-hover); }
+.tab.active {
+  color: var(--text);
+  background: var(--tab-active);
+  border-bottom-color: var(--accent);
+}
+
+.tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.tab-close {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  border-radius: 3px;
+  padding: 0;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.12s, color 0.12s;
+}
+.tab-close:hover { color: var(--text); }
+.tab:hover .tab-close,
+.tab.active .tab-close { opacity: 1; }
+
+/* ─── New tab button ─────────────────────────────────────── */
+.tab-new {
+  flex-shrink: 0;
+  width: 34px;
+  height: 100%;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  transition: color 0.12s, background 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-new:hover { color: var(--text); background: var(--tab-hover); }
+
+/* ─── Editor ─────────────────────────────────────────────── */
+.editor {
+  flex: 1;
+  padding: 14px 16px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  overflow-y: auto;
+  word-break: break-word;
+  white-space: pre-wrap;
+  caret-color: var(--accent);
+  position: relative;
+}
+.editor[data-empty]::before {
+  content: 'Start typing...';
+  color: var(--muted);
+  pointer-events: none;
+  position: absolute;
+  top: 14px;
+  left: 16px;
+}
